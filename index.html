@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MR · Marcelo Robles — Portafolio Full-Stack &amp; Ingeniería de Sistemas (UTP)</title>
+  <meta name="description" content="Portafolio Bento Widescreen de Marcelo Robles, estudiante de Ingeniería de Sistemas (UTP) en Lima, Perú. 5 proyectos web reales en producción con JavaScript, Supabase, PostgreSQL, Python y Vercel.">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'surface': '#090C12',
+            'surface-container': '#101521',
+            'surface-container-low': '#0D111B',
+            'surface-container-high': '#171F31',
+            'on-surface': '#F8FAFC',
+            'on-surface-muted': '#94A3B8',
+            'primary': '#38BDF8',
+            'on-primary': '#082F49',
+            'primary-container': '#0C2D48',
+            'on-primary-container': '#BAE6FD',
+            'indigo': '#818CF8',
+            'on-indigo': '#1E1B4B',
+            'indigo-container': '#1E1B4B',
+            'on-indigo-container': '#E0E7FF',
+            'emerald': '#34D399',
+            'on-emerald': '#022C22',
+            'emerald-container': '#052E24',
+            'on-emerald-container': '#6EE7B7',
+            'outline': '#263147',
+            'outline-variant': '#1B2334'
+          },
+          fontFamily: {
+            'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'body': ['"Inter"', 'sans-serif'],
+            'code': ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .live-dot { animation: pulseDot 2s ease-in-out infinite; }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 28s linear infinite;
+    }
+    .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
+    .role-fade { animation: fadeSlide 300ms ease-out; }
+    [hidden] { display: none !important; }
+    .bg-grid-pattern {
+      background-image:
+        radial-gradient(760px circle at 12% 8%, rgba(56, 189, 248, 0.10), transparent 55%),
+        radial-gradient(640px circle at 88% 12%, rgba(129, 140, 248, 0.10), transparent 55%),
+        linear-gradient(rgba(38, 49, 71, 0.18) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(38, 49, 71, 0.18) 1px, transparent 1px);
+      background-size: auto, auto, 48px 48px, 48px 48px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .live-dot, .marquee-track { animation: none; }
+    }
+    @media print {
+      body { background: #ffffff !important; color: #111827 !important; }
+      #portfolio-shell { display: none !important; }
+      #cv-modal { position: static !important; display: block !important; background: #ffffff !important; padding: 0 !important; }
+      #cv-modal > div { max-width: 100% !important; border: none !important; background: #ffffff !important; color: #111827 !important; box-shadow: none !important; }
+      #cv-modal .text-on-surface, #cv-modal strong { color: #0f172a !important; }
+      #cv-modal .text-on-surface-muted { color: #334155 !important; }
+      #cv-modal .text-primary { color: #0369a1 !important; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary bg-grid-pattern">
+  <div id="scroll-progress" class="fixed top-0 left-0 h-[2px] w-0 bg-gradient-to-r from-primary via-indigo to-emerald z-50 transition-[width] duration-75" aria-hidden="true"></div>
+
+  <div id="portfolio-shell" class="min-h-screen flex flex-col">
+    <!-- 1. NAVBAR FULL WIDESCREEN (max-w-[1440px]) -->
+    <header class="sticky top-0 z-40 bg-surface/90 backdrop-blur-md border-b border-outline-variant">
+      <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10 h-16 flex items-center justify-between gap-4">
+        <a href="#hero" class="inline-flex items-center gap-3 font-code text-sm font-medium text-on-surface hover:text-primary transition-colors">
+          <img src="assets/foto-marcelo.png" alt="Marcelo Robles" class="w-8 h-8 rounded-full object-cover object-top border border-primary/70 profile-avatar-sync">
+          <span>MR <span class="text-primary">·</span> Marcelo Robles</span>
+          <span class="hidden lg:inline-flex items-center px-2 py-0.5 rounded bg-surface-container-high border border-outline-variant text-[11px] text-on-surface-muted">UTP · Lima</span>
+        </a>
+
+        <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-8 text-sm">
+          <a href="#proyectos" class="text-on-surface-muted hover:text-on-surface transition-colors">Proyectos (5)</a>
+          <a href="#habilidades" class="text-on-surface-muted hover:text-on-surface transition-colors">Stack &amp; UTP</a>
+          <a href="#contacto" class="text-on-surface-muted hover:text-on-surface transition-colors">Sobre mí &amp; Contacto</a>
+        </nav>
+
+        <div class="flex items-center gap-2.5">
+          <a href="https://github.com/marcelo213" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-surface-container border border-outline text-on-surface hover:border-primary font-code text-xs transition-colors">
+            <span>GitHub</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <button id="open-cv-btn" type="button" class="inline-flex items-center justify-center px-4 py-2 rounded-lg bg-primary text-on-primary text-xs sm:text-sm font-semibold hover:opacity-90 transition-opacity cursor-pointer">
+            Descargar CV
+          </button>
+          <button id="mobile-menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg bg-surface-container-high border border-outline text-on-surface hover:border-primary cursor-pointer">
+            <span id="mobile-menu-icon" class="font-code text-base leading-none">☰</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Menú móvil -->
+      <nav id="mobile-menu" hidden aria-label="Navegación móvil" class="md:hidden border-t border-outline-variant bg-surface-container-low px-6 py-4 flex flex-col gap-2 text-sm">
+        <a href="#proyectos" class="mobile-nav-link py-1.5 text-on-surface-muted hover:text-primary">Proyectos en vivo (5)</a>
+        <a href="#habilidades" class="mobile-nav-link py-1.5 text-on-surface-muted hover:text-primary">Stack &amp; Formación UTP</a>
+        <a href="#contacto" class="mobile-nav-link py-1.5 text-on-surface-muted hover:text-primary">Sobre mí &amp; Contacto</a>
+      </nav>
+    </header>
+
+    <main class="flex-1 max-w-[1440px] w-full mx-auto px-5 sm:px-8 lg:px-10 py-8 lg:py-10 flex flex-col gap-10 lg:gap-12">
+
+      <!-- 2. HERO BENTO WIDESCREEN (Aprovecha todo el ancho, foto 100% limpia y completa) -->
+      <section id="hero" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+
+        <!-- BLOQUE IZQUIERDO (7 cols): Presentación + KPIs Bento -->
+        <div class="lg:col-span-7 xl:col-span-8 flex flex-col gap-5">
+          <!-- Tarjeta Principal de Bienvenida -->
+          <div class="flex-1 rounded-2xl bg-surface-container/95 border border-outline p-6 sm:p-8 xl:p-10 flex flex-col justify-between gap-6 relative overflow-hidden">
+            <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-primary/10 blur-3xl pointer-events-none" aria-hidden="true"></div>
+
+            <div class="flex flex-col items-start gap-4 relative z-10">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-container border border-outline text-on-emerald-container font-code text-xs">
+                  <span class="w-2 h-2 rounded-full bg-emerald live-dot" aria-hidden="true"></span>
+                  <span>Disponible · Prácticas Preprofesionales &amp; Proyectos Web</span>
+                </span>
+                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant font-code text-xs text-on-surface-muted">
+                  <span>Lima, Perú</span>
+                </span>
+              </div>
+
+              <h1 class="font-display text-3xl sm:text-5xl xl:text-[54px] font-extrabold tracking-tight leading-[1.08] text-on-surface text-balance">
+                Marcelo Robles — Construyo aplicaciones web reales de diseño a producción.
+              </h1>
+
+              <div class="flex items-center gap-2 font-code text-xs sm:text-sm text-primary bg-surface-container-low border border-outline-variant rounded-lg px-3.5 py-2">
+                <span class="text-emerald">$</span>
+                <span id="rotating-role" class="role-fade">Full-Stack Junior con Supabase Auth &amp; PostgreSQL RLS</span>
+              </div>
+
+              <p class="font-body text-sm sm:text-base xl:text-[17px] leading-relaxed text-on-surface-muted max-w-3xl text-pretty">
+                Estudiante de <strong class="text-on-surface font-medium">Ingeniería de Sistemas en la UTP</strong>. Transformo interfaces modernas y procesos reales de negocio en productos funcionales con JavaScript, autenticación y bases de datos en la nube (Supabase), automatización en Python y despliegue continuo.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 pt-2 relative z-10">
+              <a href="#proyectos" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary text-on-primary text-sm font-semibold hover:opacity-90 transition-opacity">
+                <span>Explorar 5 proyectos en vivo</span>
+                <span aria-hidden="true">↓</span>
+              </a>
+              <a href="https://github.com/marcelo213" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-surface-container-high border border-outline text-on-surface hover:border-primary text-sm font-medium transition-colors">
+                <span>GitHub @marcelo213</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+              <a href="#contacto" class="inline-flex items-center px-5 py-2.5 rounded-lg border border-outline-variant text-on-surface-muted hover:text-on-surface hover:border-outline text-sm transition-colors">
+                <span>Contactar ahora</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Fila inferior Bento: 3 KPIs + Carrusel compacto horizontal de proyectos -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="rounded-xl bg-surface-container border border-outline-variant p-4 flex flex-col justify-between gap-1.5">
+              <span class="font-code text-[11px] uppercase tracking-wider text-on-surface-muted">En Producción</span>
+              <p class="font-display text-2xl font-bold text-primary tabular-nums">5 Apps Live</p>
+              <span class="text-xs text-on-surface-muted">Vercel · Netlify · Web Apps</span>
+            </div>
+
+            <div class="rounded-xl bg-surface-container border border-outline-variant p-4 flex flex-col justify-between gap-1.5">
+              <span class="font-code text-[11px] uppercase tracking-wider text-on-surface-muted">Backend &amp; Datos</span>
+              <p class="font-display text-2xl font-bold text-indigo">Supabase + Python</p>
+              <span class="text-xs text-on-surface-muted">Auth, PostgreSQL RLS &amp; ETL</span>
+            </div>
+
+            <!-- Mini Carrusel Vivo dentro del Bento -->
+            <div class="rounded-xl bg-surface-container border border-outline-variant p-3.5 flex flex-col justify-between gap-2.5">
+              <div class="flex items-center gap-2.5">
+                <img id="showcase-img" src="assets/preview-ciudadela.png" alt="Demo destacada" class="w-12 h-10 rounded object-cover border border-outline shrink-0 transition-opacity duration-300">
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center gap-1">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald live-dot shrink-0"></span>
+                    <span id="showcase-badge" class="font-code text-[10px] text-emerald truncate">Live en Vercel</span>
+                  </div>
+                  <p id="showcase-title" class="font-headline text-xs font-semibold text-on-surface truncate">La Ciudadela Interior</p>
+                </div>
+                <a id="showcase-link" href="https://la-ciudadela-interior.vercel.app" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded bg-primary-container text-on-primary-container font-code text-[10px] hover:bg-primary hover:text-on-primary transition-colors shrink-0">
+                  Ver ↗
+                </a>
+              </div>
+              <div class="flex items-center justify-between gap-2 pt-1 border-t border-outline-variant/60">
+                <span id="showcase-sub" class="font-code text-[10px] text-on-surface-muted truncate">Supabase Auth · RLS</span>
+                <div id="showcase-dots" class="flex items-center gap-1 shrink-0" role="tablist" aria-label="Carrusel rápido"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BLOQUE DERECHO (5 cols): Foto de Perfil 100% LIMPIA y COMPLETA (sin nada encima!) + Info UTP debajo -->
+        <aside class="lg:col-span-5 xl:col-span-4 rounded-2xl bg-surface-container border border-outline p-4 sm:p-5 flex flex-col justify-between gap-4 shadow-2xl">
+          <!-- Marco limpio de la foto: ZERO texto ni degradado tapándola -->
+          <div class="w-full aspect-square rounded-xl overflow-hidden bg-surface-container-low border border-outline-variant flex items-center justify-center">
+            <img
+              id="hero-profile-photo"
+              src="assets/foto-marcelo.png"
+              alt="Foto de perfil de Marcelo Robles"
+              class="w-full h-full object-contain bg-[#0D111B] profile-avatar-sync"
+            >
+          </div>
+
+          <!-- Datos de identidad y UTP DEBAJO de la foto (sin tapar nada) -->
+          <div class="flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <h2 class="font-display text-xl font-bold text-on-surface leading-tight truncate">Marcelo Robles</h2>
+                <p class="font-code text-xs text-primary truncate">Ing. de Sistemas · Web Dev Jr.</p>
+              </div>
+              <span class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-container border border-outline font-code text-[11px] text-on-emerald-container">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald live-dot"></span>
+                <span>Open</span>
+              </span>
+            </div>
+
+            <!-- Franja limpia UTP -->
+            <div class="rounded-lg bg-surface-container-low border border-outline-variant p-2.5 flex items-center gap-3">
+              <img src="assets/logo-utp.jpg" alt="Universidad Tecnológica del Perú (UTP)" class="h-9 w-auto rounded object-cover border border-outline shrink-0">
+              <div class="min-w-0">
+                <p class="text-xs font-semibold text-on-surface truncate">Universidad Tecnológica del Perú</p>
+                <p class="font-code text-[11px] text-on-surface-muted truncate">Ing. de Sistemas · En curso</p>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- BANNER MOVIBLE (MARQUEE INFINITO DE TECNOLOGÍAS) -->
+      <section aria-label="Stack en movimiento" class="marquee-wrap relative overflow-hidden rounded-xl border border-outline-variant bg-surface-container-low py-3">
+        <div class="pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-surface-container-low to-transparent z-10"></div>
+        <div class="pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-surface-container-low to-transparent z-10"></div>
+        <div class="marquee-track font-code text-xs text-on-surface-muted">
+          <div class="flex items-center gap-7 pr-7">
+            <span class="inline-flex items-center gap-2 text-primary"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span>JavaScript ES6+</span>
+            <span>·</span>
+            <span class="inline-flex items-center gap-2 text-indigo"><span class="w-1.5 h-1.5 rounded-full bg-indigo"></span>Supabase Auth &amp; PostgreSQL RLS</span>
+            <span>·</span>
+            <span class="inline-flex items-center gap-2 text-emerald"><span class="w-1.5 h-1.5 rounded-full bg-emerald"></span>Python ETL (Excel → JSON)</span>
+            <span>·</span>
+            <span>HTML5 &amp; Tailwind CSS</span>
+            <span>·</span>
+            <span>Google Apps Script</span>
+            <span>·</span>
+            <span>Canvas API &amp; QRCode</span>
+            <span>·</span>
+            <span class="text-on-surface">Vercel &amp; Netlify</span>
+            <span>·</span>
+            <span>Git &amp; GitHub</span>
+            <span>·</span>
+            <span>UTP · Ingeniería de Sistemas</span>
+            <span>·</span>
+          </div>
+          <div class="flex items-center gap-7 pr-7" aria-hidden="true">
+            <span class="inline-flex items-center gap-2 text-primary"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span>JavaScript ES6+</span>
+            <span>·</span>
+            <span class="inline-flex items-center gap-2 text-indigo"><span class="w-1.5 h-1.5 rounded-full bg-indigo"></span>Supabase Auth &amp; PostgreSQL RLS</span>
+            <span>·</span>
+            <span class="inline-flex items-center gap-2 text-emerald"><span class="w-1.5 h-1.5 rounded-full bg-emerald"></span>Python ETL (Excel → JSON)</span>
+            <span>·</span>
+            <span>HTML5 &amp; Tailwind CSS</span>
+            <span>·</span>
+            <span>Google Apps Script</span>
+            <span>·</span>
+            <span>Canvas API &amp; QRCode</span>
+            <span>·</span>
+            <span class="text-on-surface">Vercel &amp; Netlify</span>
+            <span>·</span>
+            <span>Git &amp; GitHub</span>
+            <span>·</span>
+            <span>UTP · Ingeniería de Sistemas</span>
+            <span>·</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. GALERÍA BENTO DE 5 PROYECTOS (Aprovecha todo el ancho en 2 + 3 columnas, cero look de blog) -->
+      <section id="proyectos" class="flex flex-col gap-6">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <span class="font-code text-xs uppercase tracking-widest text-primary">Portafolio de Producción</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-on-surface">5 Proyectos Reales en Vivo</h2>
+          </div>
+
+          <!-- Filtros interactivos alineados a la derecha en escritorio -->
+          <div role="tablist" aria-label="Filtrar proyectos por categoría" class="flex flex-wrap items-center gap-2">
+            <button type="button" data-filter="all" aria-selected="true" class="project-filter-btn px-3.5 py-1.5 rounded-full bg-primary text-on-primary font-code text-xs font-medium transition-colors cursor-pointer">
+              Todos (5)
+            </button>
+            <button type="button" data-filter="fullstack" aria-selected="false" class="project-filter-btn px-3.5 py-1.5 rounded-full bg-surface-container border border-outline-variant text-on-surface-muted hover:text-on-surface hover:border-outline font-code text-xs transition-colors cursor-pointer">
+              Full-Stack &amp; Datos
+            </button>
+            <button type="button" data-filter="negocios" aria-selected="false" class="project-filter-btn px-3.5 py-1.5 rounded-full bg-surface-container border border-outline-variant text-on-surface-muted hover:text-on-surface hover:border-outline font-code text-xs transition-colors cursor-pointer">
+              Negocios Reales
+            </button>
+            <button type="button" data-filter="ui" aria-selected="false" class="project-filter-btn px-3.5 py-1.5 rounded-full bg-surface-container border border-outline-variant text-on-surface-muted hover:text-on-surface hover:border-outline font-code text-xs transition-colors cursor-pointer">
+              UI &amp; Apps
+            </button>
+          </div>
+        </div>
+
+        <!-- FILA 1 WIDESCREEN (12 cols): Proyecto 1 (7 cols) + Proyecto 2 (5 cols) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+
+          <!-- Proyecto 1: La Ciudadela Interior (7 cols) -->
+          <article data-tags="fullstack" class="project-card group lg:col-span-7 bg-surface-container border border-outline-variant hover:border-primary/70 rounded-2xl overflow-hidden grid grid-cols-1 xl:grid-cols-12 transition-all duration-200 hover:-translate-y-0.5">
+            <div class="xl:col-span-5 bg-surface-container-low border-b xl:border-b-0 xl:border-r border-outline-variant overflow-hidden">
+              <img src="assets/preview-ciudadela.png" alt="La Ciudadela Interior — Plataforma EdTech LMS" class="w-full h-56 xl:h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]">
+            </div>
+            <div class="xl:col-span-7 p-6 flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="px-2.5 py-0.5 rounded bg-indigo-container border border-outline text-on-indigo-container font-code text-[11px]">Destacado Full-Stack</span>
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-container border border-outline text-on-emerald-container font-code text-[11px]">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald"></span>Live en Vercel
+                  </span>
+                </div>
+                <h3 class="font-headline text-xl font-bold text-on-surface">La Ciudadela Interior — EdTech LMS</h3>
+                <p class="text-sm text-on-surface-muted leading-relaxed">
+                  Plataforma de Estoicismo Práctico con login real en Supabase Auth, persistencia en PostgreSQL con Row Level Security (RLS), perfil con foto, 15 clases, 6 simuladores interactivos y certificado PNG.
+                </p>
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="px-2 py-0.5 rounded bg-surface-container-high border border-outline-variant font-code text-[11px] text-primary">Supabase Auth</span>
+                  <span class="px-2 py-0.5 rounded bg-surface-container-high border border-outline-variant font-code text-[11px] text-indigo">PostgreSQL RLS</span>
+                  <span class="px-2 py-0.5 rounded bg-surface-container-high border border-outline-variant font-code text-[11px] text-on-surface-muted">Tailwind CSS</span>
+                  <span class="px-2 py-0.5 rounded bg-surface-container-high border border-outline-variant font-code text-[11px] text-on-surface-muted">JS ES6+</span>
+                  <span class="px-2 py-0.5 rounded bg-surface-container-high border border-outline-variant font-code text-[11px] text-on-surface-muted">Canvas API</span>
+                </div>
+              </div>
+              <footer class="pt-4 border-t border-outline-variant flex flex-wrap items-center gap-2.5">
+                <a href="https://la-ciudadela-interior.vercel.app" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-primary-container border border-outline text-on-primary-container font-code text-xs hover:border-primary transition-colors">
+                  <span>Ver Demo</span><span aria-hidden="true">↗</span>
+                </a>
+                <a href="https://github.com/marcelo213/la-ciudadela-interior" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-4 py-2 rounded-lg bg-surface-container-high border border-outline text-on-surface font-code text-xs hover:border-primary transition-colors">
+                  Código
+                </a>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Proyecto 2: Scorpio & Co (5 cols) -->
+          <article data-tags="fullstack negocios" class="project-card group lg:col-span-5 bg-surface-container border border-outline-variant hover:border-primary/70 rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5">
+            <div class="flex flex-col">
+              <div class="bg-surface-container-low border-b border-outline-variant overflow-hidden">
+                <img src="assets/preview-scorpio.jpg" alt="Scorpio & Co — Catálogo Web y Sistema de Inventario" class="w-full h-48 object-cover transition-transform duration-300 group-hover:scale-[1.03]">
+              </div>
+              <div class="p-6 flex flex-col gap-3">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-code text-[11px] uppercase text-indigo">Python ETL &amp; E-Commerce</span>
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-container border border-outline text-on-emerald-container font-code text-[11px]">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald"></span>Live en Netlify
+                  </span>
+                </div>
+                <h3 class="font-headline text-xl font-bold text-on-surface">Scorpio &amp; Co — Relojes &amp; Inventario</h3>
+                <p class="text-sm text-on-surface-muted leading-relaxed">
+                  Sistema operativo real de joyería: administración en Excel (compras, ventas y stock), automatización en Python (excel_a_json.py) hacia catálogo JSON y pedidos por WhatsApp.
+                </p>
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="px-2 py-0.5 rounded bg-surface-container-high border border-outline-variant font-code text-[11px] text-primary">Python</span>
+                  <span class="px-2 py-0.5 rounded bg-surface-container-high border border-outline-variant font-code text-[11px] text-indigo">Excel → JSON</span>
+                  <span class="px-2 py-0.5 rounded bg-surface-container-high border border-outline-variant font-code text-[11px] text-on-surface-muted">JavaScript</span>
+                  <span class="px-2 py-0.5 rounded bg-surface-container-high border border-outline-variant font-code text-[11px] text-on-surface-muted">WhatsApp</span>
+                </div>
+              </div>
+            </div>
+            <footer class="px-6 py-4 border-t border-outline-variant flex items-center justify-between gap-2">
+              <a href="https://scorpiojoyeria.netlify.app/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-primary-container border border-outline text-on-primary-container font-code text-xs hover:border-primary transition-colors">
+                <span>Ver Demo</span><span aria-hidden="true">↗</span>
+              </a>
+              <span class="font-code text-[11px] text-on-surface-muted">Negocio real</span>
+            </footer>
+          </article>
+        </div>
+
+        <!-- FILA 2 WIDESCREEN (3 COLUMNAS LADO A LADO): Barbería Jair + Caos Disco + Calculadora -->
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 items-stretch">
+
+          <!-- Proyecto 3: Las Vegas Barber Studio -->
+          <article data-tags="negocios ui" class="project-card group h-full bg-surface-container border border-outline-variant hover:border-primary/70 rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5">
+            <div class="flex flex-col">
+              <div class="bg-surface-container-low border-b border-outline-variant overflow-hidden">
+                <img src="assets/preview-barberia.jpg" alt="Las Vegas Barber Studio — Barbería Jair" class="w-full h-48 object-cover transition-transform duration-300 group-hover:scale-[1.03]">
+              </div>
+              <div class="p-5 flex flex-col gap-3">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-code text-[11px] uppercase text-indigo">Reservas &amp; Local</span>
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-container border border-outline text-on-emerald-container font-code text-[11px]">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald"></span>Live en Web
+                  </span>
+                </div>
+                <h3 class="font-headline text-lg font-bold text-on-surface">Las Vegas Barber Studio (Barbería Jair)</h3>
+                <p class="text-sm text-on-surface-muted leading-relaxed">
+                  Web comercial para barbería con carta de servicios, galería y automatización de reservas conectada con Google Apps Script.
+                </p>
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="px-2 py-0.5 rounded bg-surface-container-high border border-outline-variant font-code text-[11px] text-primary">Google Apps Script</span>
+                  <span class="px-2 py-0.5 rounded bg-surface-container-high border border-outline-variant font-code text-[11px] text-on-surface-muted">HTML5</span>
+                  <span class="px-2 py-0.5 rounded bg-surface-container-high border border-outline-variant font-code text-[11px] text-on-surface-muted">CSS3</span>
+                  <span class="px-2 py-0.5 rounded bg-surface-container-high border border-outline-variant font-code text-[11px] text-on-surface-muted">JS</span>
+                </div>
+              </div>
+            </div>
+            <footer class="px-5 py-3.5 border-t border-outline-variant flex items-center justify-between gap-2">
+              <a href="https://las-vegas-barber-studio.ai.studio/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-primary-container border border-outline text-on-primary-container font-code text-xs hover:border-primary transition-colors">
+                <span>Ver Demo</span><span aria-hidden="true">↗</span>
+              </a>
+              <span class="font-code text-[11px] text-on-surface-muted">Cliente real</span>
+            </footer>
+          </article>
+
+          <!-- Proyecto 4: Caos Disco — Supernova 2027 -->
+          <article data-tags="negocios ui" class="project-card group h-full bg-surface-container border border-outline-variant hover:border-primary/70 rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5">
+            <div class="flex flex-col">
+              <div class="bg-surface-container-low border-b border-outline-variant overflow-hidden">
+                <img src="assets/preview-caos.png" alt="Caos Disco — Supernova 2027" class="w-full h-48 object-cover transition-transform duration-300 group-hover:scale-[1.03]">
+              </div>
+              <div class="p-5 flex flex-col gap-3">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-code text-[11px] uppercase text-indigo">Ticketing &amp; QR</span>
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-container border border-outline text-on-emerald-container font-code text-[11px]">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald"></span>Live en Vercel
+                  </span>
+                </div>
+                <h3 class="font-headline text-lg font-bold text-on-surface">Caos Disco — Supernova 2027</h3>
+                <p class="text-sm text-on-surface-muted leading-relaxed">
+                  Embudo responsive en 3 pasos con cuenta regresiva, checkout validado (Yape/Tarjeta Demo), código QR escaneable, billetera y pase PNG.
+                </p>
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="px-2 py-0.5 rounded bg-surface-container-high border border-outline-variant font-code text-[11px] text-primary">QRCode</span>
+                  <span class="px-2 py-0.5 rounded bg-surface-container-high border border-outline-variant font-code text-[11px] text-on-surface-muted">Tailwind CSS</span>
+                  <span class="px-2 py-0.5 rounded bg-surface-container-high border border-outline-variant font-code text-[11px] text-on-surface-muted">JS ES6+</span>
+                  <span class="px-2 py-0.5 rounded bg-surface-container-high border border-outline-variant font-code text-[11px] text-on-surface-muted">Canvas API</span>
+                </div>
+              </div>
+            </div>
+            <footer class="px-5 py-3.5 border-t border-outline-variant flex items-center gap-2">
+              <a href="https://caos-disco-supernova.vercel.app" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-primary-container border border-outline text-on-primary-container font-code text-xs hover:border-primary transition-colors">
+                <span>Ver Demo</span><span aria-hidden="true">↗</span>
+              </a>
+              <a href="https://github.com/marcelo213/caos-disco-supernova" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-3.5 py-1.5 rounded-lg bg-surface-container-high border border-outline text-on-surface font-code text-xs hover:border-primary transition-colors">
+                Código
+              </a>
+            </footer>
+          </article>
+
+          <!-- Proyecto 5: Calculadora de Marcelo -->
+          <article data-tags="ui" class="project-card group h-full bg-surface-container border border-outline-variant hover:border-primary/70 rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5">
+            <div class="flex flex-col">
+              <div class="bg-surface-container-low border-b border-outline-variant overflow-hidden">
+                <img src="assets/preview-calculadora.png" alt="Calculadora de Marcelo" class="w-full h-48 object-cover transition-transform duration-300 group-hover:scale-[1.03]">
+              </div>
+              <div class="p-5 flex flex-col gap-3">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-code text-[11px] uppercase text-indigo">Ingeniería UI</span>
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-container border border-outline text-on-emerald-container font-code text-[11px]">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald"></span>Live en Vercel
+                  </span>
+                </div>
+                <h3 class="font-headline text-lg font-bold text-on-surface">Calculadora de Marcelo</h3>
+                <p class="text-sm text-on-surface-muted leading-relaxed">
+                  Calculadora estándar y científica (12 funciones, DEG/RAD) sin eval(), soporte físico de teclado, historial local, tema claro/oscuro y carrusel.
+                </p>
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="px-2 py-0.5 rounded bg-surface-container-high border border-outline-variant font-code text-[11px] text-primary">JS Vanilla</span>
+                  <span class="px-2 py-0.5 rounded bg-surface-container-high border border-outline-variant font-code text-[11px] text-on-surface-muted">HTML5</span>
+                  <span class="px-2 py-0.5 rounded bg-surface-container-high border border-outline-variant font-code text-[11px] text-on-surface-muted">CSS3</span>
+                  <span class="px-2 py-0.5 rounded bg-surface-container-high border border-outline-variant font-code text-[11px] text-on-surface-muted">LocalStorage</span>
+                </div>
+              </div>
+            </div>
+            <footer class="px-5 py-3.5 border-t border-outline-variant flex items-center gap-2">
+              <a href="https://calculadora-de-marcelo.vercel.app" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-primary-container border border-outline text-on-primary-container font-code text-xs hover:border-primary transition-colors">
+                <span>Ver Demo</span><span aria-hidden="true">↗</span>
+              </a>
+              <a href="https://github.com/marcelo213/calculadora-de-marcelo" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-3.5 py-1.5 rounded-lg bg-surface-container-high border border-outline text-on-surface font-code text-xs hover:border-primary transition-colors">
+                Código
+              </a>
+            </footer>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- BANNER DIVISOR: ECOSISTEMA DE IAs, LLMs Y AGENTES DE DESARROLLO -->
+      <section aria-label="Ecosistema de Inteligencia Artificial y LLMs" class="rounded-2xl border border-outline bg-gradient-to-r from-surface-container via-[#12192B] to-surface-container p-5 sm:p-6 flex flex-col gap-4 relative overflow-hidden">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 relative z-10">
+          <div class="flex items-center gap-2.5">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-indigo-container border border-outline font-code text-[11px] uppercase tracking-wider text-on-indigo-container">
+              <span class="w-1.5 h-1.5 rounded-full bg-indigo live-dot" aria-hidden="true"></span>
+              <span>AI-Augmented Engineering</span>
+            </span>
+            <h2 class="font-headline text-base sm:text-lg font-bold text-on-surface">Ecosistema LLM &amp; Agentes de Desarrollo</h2>
+          </div>
+          <span class="font-code text-xs text-on-surface-muted">Diseño, arquitectura y despliegue asistido con IA</span>
+        </div>
+
+        <div class="marquee-wrap relative overflow-hidden py-1">
+          <div class="pointer-events-none absolute inset-y-0 left-0 w-12 bg-gradient-to-r from-surface-container to-transparent z-10"></div>
+          <div class="pointer-events-none absolute inset-y-0 right-0 w-12 bg-gradient-to-l from-surface-container to-transparent z-10"></div>
+
+          <div class="marquee-track">
+            <!-- Bloque 1 de logos IA -->
+            <div class="flex items-center gap-4 pr-4">
+              <!-- Claude -->
+              <div class="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-surface-container-low/90 border border-outline-variant hover:border-[#D97757]/70 transition-colors shrink-0">
+                <svg class="w-7 h-7 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                  <rect width="32" height="32" rx="8" fill="#D97757" fill-opacity="0.16"/>
+                  <path d="M16 6.5V25.5M6.5 16H25.5M9.3 9.3L22.7 22.7M22.7 9.3L9.3 22.7" stroke="#D97757" stroke-width="2.4" stroke-linecap="round"/>
+                </svg>
+                <div>
+                  <p class="font-headline text-sm font-semibold text-on-surface leading-tight">Claude</p>
+                  <p class="font-code text-[10px] text-on-surface-muted">Anthropic · Arquitectura &amp; Código</p>
+                </div>
+              </div>
+
+              <!-- Antigravity -->
+              <div class="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-surface-container-low/90 border border-outline-variant hover:border-indigo/70 transition-colors shrink-0">
+                <svg class="w-7 h-7 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                  <rect width="32" height="32" rx="8" fill="#818CF8" fill-opacity="0.16"/>
+                  <path d="M16 7L23.5 23.5L16 19.5L8.5 23.5L16 7Z" stroke="#818CF8" stroke-width="2.2" stroke-linejoin="round"/>
+                  <ellipse cx="16" cy="18" rx="9" ry="3.2" stroke="#38BDF8" stroke-width="1.5" stroke-opacity="0.8"/>
+                </svg>
+                <div>
+                  <p class="font-headline text-sm font-semibold text-on-surface leading-tight">Antigravity</p>
+                  <p class="font-code text-[10px] text-on-surface-muted">Agente IDE Full-Stack</p>
+                </div>
+              </div>
+
+              <!-- Google AI Studio / Gemini -->
+              <div class="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-surface-container-low/90 border border-outline-variant hover:border-[#60A5FA]/70 transition-colors shrink-0">
+                <svg class="w-7 h-7 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                  <rect width="32" height="32" rx="8" fill="#4285F4" fill-opacity="0.16"/>
+                  <path d="M16 6C16.8 12.1 19.9 15.2 26 16C19.9 16.8 16.8 19.9 16 26C15.2 19.9 12.1 16.8 6 16C12.1 15.2 15.2 12.1 16 6Z" fill="url(#geminiGrad)"/>
+                  <defs>
+                    <linearGradient id="geminiGrad" x1="6" y1="6" x2="26" y2="26" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#38BDF8"/>
+                      <stop offset="0.5" stop-color="#818CF8"/>
+                      <stop offset="1" stop-color="#C084FC"/>
+                    </linearGradient>
+                  </defs>
+                </svg>
+                <div>
+                  <p class="font-headline text-sm font-semibold text-on-surface leading-tight">Google AI Studio</p>
+                  <p class="font-code text-[10px] text-on-surface-muted">Gemini · Prototipado IA</p>
+                </div>
+              </div>
+
+              <!-- Google Stitch -->
+              <div class="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-surface-container-low/90 border border-outline-variant hover:border-primary/70 transition-colors shrink-0">
+                <svg class="w-7 h-7 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                  <rect width="32" height="32" rx="8" fill="#38BDF8" fill-opacity="0.16"/>
+                  <rect x="7" y="8" width="8" height="7" rx="2" stroke="#38BDF8" stroke-width="2"/>
+                  <rect x="17" y="8" width="8" height="16" rx="2" stroke="#38BDF8" stroke-width="2"/>
+                  <rect x="7" y="17" width="8" height="7" rx="2" stroke="#BAE6FD" stroke-width="2"/>
+                </svg>
+                <div>
+                  <p class="font-headline text-sm font-semibold text-on-surface leading-tight">Google Stitch</p>
+                  <p class="font-code text-[10px] text-on-surface-muted">Diseño UI/UX a Producción</p>
+                </div>
+              </div>
+
+              <!-- NotebookLM -->
+              <div class="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-surface-container-low/90 border border-outline-variant hover:border-[#60A5FA]/70 transition-colors shrink-0">
+                <svg class="w-7 h-7 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                  <rect width="32" height="32" rx="8" fill="#60A5FA" fill-opacity="0.16"/>
+                  <path d="M8 21C8 14.9 11.6 11 16 11C20.4 11 24 14.9 24 21" stroke="#60A5FA" stroke-width="2.2" stroke-linecap="round"/>
+                  <path d="M11.5 21C11.5 17 13.5 14.5 16 14.5C18.5 14.5 20.5 17 20.5 21" stroke="#93C5FD" stroke-width="2.2" stroke-linecap="round"/>
+                  <circle cx="16" cy="21" r="2" fill="#38BDF8"/>
+                </svg>
+                <div>
+                  <p class="font-headline text-sm font-semibold text-on-surface leading-tight">NotebookLM</p>
+                  <p class="font-code text-[10px] text-on-surface-muted">Investigación &amp; Análisis RAG</p>
+                </div>
+              </div>
+
+              <!-- OpenCode -->
+              <div class="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-surface-container-low/90 border border-outline-variant hover:border-emerald/70 transition-colors shrink-0">
+                <svg class="w-7 h-7 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                  <rect width="32" height="32" rx="8" fill="#34D399" fill-opacity="0.16"/>
+                  <path d="M10 12L15 16L10 20" stroke="#34D399" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M16.5 20H22" stroke="#6EE7B7" stroke-width="2.3" stroke-linecap="round"/>
+                </svg>
+                <div>
+                  <p class="font-headline text-sm font-semibold text-on-surface leading-tight">OpenCode</p>
+                  <p class="font-code text-[10px] text-on-surface-muted">Agente CLI &amp; Automatización</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bloque 2 duplicado para bucle continuo infinito -->
+            <div class="flex items-center gap-4 pr-4" aria-hidden="true">
+              <div class="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-surface-container-low/90 border border-outline-variant shrink-0">
+                <svg class="w-7 h-7 shrink-0" viewBox="0 0 32 32" fill="none">
+                  <rect width="32" height="32" rx="8" fill="#D97757" fill-opacity="0.16"/>
+                  <path d="M16 6.5V25.5M6.5 16H25.5M9.3 9.3L22.7 22.7M22.7 9.3L9.3 22.7" stroke="#D97757" stroke-width="2.4" stroke-linecap="round"/>
+                </svg>
+                <div>
+                  <p class="font-headline text-sm font-semibold text-on-surface leading-tight">Claude</p>
+                  <p class="font-code text-[10px] text-on-surface-muted">Anthropic · Arquitectura &amp; Código</p>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-surface-container-low/90 border border-outline-variant shrink-0">
+                <svg class="w-7 h-7 shrink-0" viewBox="0 0 32 32" fill="none">
+                  <rect width="32" height="32" rx="8" fill="#818CF8" fill-opacity="0.16"/>
+                  <path d="M16 7L23.5 23.5L16 19.5L8.5 23.5L16 7Z" stroke="#818CF8" stroke-width="2.2" stroke-linejoin="round"/>
+                  <ellipse cx="16" cy="18" rx="9" ry="3.2" stroke="#38BDF8" stroke-width="1.5" stroke-opacity="0.8"/>
+                </svg>
+                <div>
+                  <p class="font-headline text-sm font-semibold text-on-surface leading-tight">Antigravity</p>
+                  <p class="font-code text-[10px] text-on-surface-muted">Agente IDE Full-Stack</p>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-surface-container-low/90 border border-outline-variant shrink-0">
+                <svg class="w-7 h-7 shrink-0" viewBox="0 0 32 32" fill="none">
+                  <rect width="32" height="32" rx="8" fill="#4285F4" fill-opacity="0.16"/>
+                  <path d="M16 6C16.8 12.1 19.9 15.2 26 16C19.9 16.8 16.8 19.9 16 26C15.2 19.9 12.1 16.8 6 16C12.1 15.2 15.2 12.1 16 6Z" fill="#818CF8"/>
+                </svg>
+                <div>
+                  <p class="font-headline text-sm font-semibold text-on-surface leading-tight">Google AI Studio</p>
+                  <p class="font-code text-[10px] text-on-surface-muted">Gemini · Prototipado IA</p>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-surface-container-low/90 border border-outline-variant shrink-0">
+                <svg class="w-7 h-7 shrink-0" viewBox="0 0 32 32" fill="none">
+                  <rect width="32" height="32" rx="8" fill="#38BDF8" fill-opacity="0.16"/>
+                  <rect x="7" y="8" width="8" height="7" rx="2" stroke="#38BDF8" stroke-width="2"/>
+                  <rect x="17" y="8" width="8" height="16" rx="2" stroke="#38BDF8" stroke-width="2"/>
+                  <rect x="7" y="17" width="8" height="7" rx="2" stroke="#BAE6FD" stroke-width="2"/>
+                </svg>
+                <div>
+                  <p class="font-headline text-sm font-semibold text-on-surface leading-tight">Google Stitch</p>
+                  <p class="font-code text-[10px] text-on-surface-muted">Diseño UI/UX a Producción</p>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-surface-container-low/90 border border-outline-variant shrink-0">
+                <svg class="w-7 h-7 shrink-0" viewBox="0 0 32 32" fill="none">
+                  <rect width="32" height="32" rx="8" fill="#60A5FA" fill-opacity="0.16"/>
+                  <path d="M8 21C8 14.9 11.6 11 16 11C20.4 11 24 14.9 24 21" stroke="#60A5FA" stroke-width="2.2" stroke-linecap="round"/>
+                  <path d="M11.5 21C11.5 17 13.5 14.5 16 14.5C18.5 14.5 20.5 17 20.5 21" stroke="#93C5FD" stroke-width="2.2" stroke-linecap="round"/>
+                  <circle cx="16" cy="21" r="2" fill="#38BDF8"/>
+                </svg>
+                <div>
+                  <p class="font-headline text-sm font-semibold text-on-surface leading-tight">NotebookLM</p>
+                  <p class="font-code text-[10px] text-on-surface-muted">Investigación &amp; Análisis RAG</p>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-surface-container-low/90 border border-outline-variant shrink-0">
+                <svg class="w-7 h-7 shrink-0" viewBox="0 0 32 32" fill="none">
+                  <rect width="32" height="32" rx="8" fill="#34D399" fill-opacity="0.16"/>
+                  <path d="M10 12L15 16L10 20" stroke="#34D399" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M16.5 20H22" stroke="#6EE7B7" stroke-width="2.3" stroke-linecap="round"/>
+                </svg>
+                <div>
+                  <p class="font-headline text-sm font-semibold text-on-surface leading-tight">OpenCode</p>
+                  <p class="font-code text-[10px] text-on-surface-muted">Agente CLI &amp; Automatización</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. BENTO 4 COLUMNAS: STACK TÉCNICO + FORMACIÓN UTP LADO A LADO -->
+      <section id="habilidades" class="flex flex-col gap-5">
+        <div class="flex flex-col gap-1">
+          <span class="font-code text-xs uppercase tracking-widest text-primary">Arquitectura &amp; Formación</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-on-surface">Stack Técnico &amp; Universidad</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 items-stretch">
+          <div class="rounded-2xl bg-surface-container border border-outline-variant hover:border-outline p-6 flex flex-col gap-4 transition-colors">
+            <div class="flex items-center justify-between">
+              <h3 class="font-headline text-lg font-bold text-on-surface">Frontend</h3>
+              <span class="font-code text-xs text-primary">UI / UX</span>
+            </div>
+            <p class="text-sm text-on-surface-muted">Interfaces rápidas, responsivas y claras pensadas para producción.</p>
+            <div class="flex flex-wrap gap-1.5 mt-auto">
+              <span class="px-2.5 py-1 rounded bg-surface-container-high border border-outline-variant font-code text-xs text-on-surface">HTML5</span>
+              <span class="px-2.5 py-1 rounded bg-surface-container-high border border-outline-variant font-code text-xs text-on-surface">CSS3</span>
+              <span class="px-2.5 py-1 rounded bg-surface-container-high border border-outline-variant font-code text-xs text-on-surface">Tailwind CSS</span>
+              <span class="px-2.5 py-1 rounded bg-surface-container-high border border-outline-variant font-code text-xs text-primary">JavaScript ES6+</span>
+              <span class="px-2.5 py-1 rounded bg-surface-container-high border border-outline-variant font-code text-xs text-on-surface">Canvas API</span>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-surface-container border border-outline-variant hover:border-outline p-6 flex flex-col gap-4 transition-colors">
+            <div class="flex items-center justify-between">
+              <h3 class="font-headline text-lg font-bold text-on-surface">Backend &amp; Datos</h3>
+              <span class="font-code text-xs text-indigo">Cloud</span>
+            </div>
+            <p class="text-sm text-on-surface-muted">Auth real, PostgreSQL seguro con RLS y automatización de negocio.</p>
+            <div class="flex flex-wrap gap-1.5 mt-auto">
+              <span class="px-2.5 py-1 rounded bg-surface-container-high border border-outline-variant font-code text-xs text-indigo">Supabase Auth</span>
+              <span class="px-2.5 py-1 rounded bg-surface-container-high border border-outline-variant font-code text-xs text-on-surface">PostgreSQL</span>
+              <span class="px-2.5 py-1 rounded bg-surface-container-high border border-outline-variant font-code text-xs text-on-surface">RLS</span>
+              <span class="px-2.5 py-1 rounded bg-surface-container-high border border-outline-variant font-code text-xs text-primary">Python ETL</span>
+              <span class="px-2.5 py-1 rounded bg-surface-container-high border border-outline-variant font-code text-xs text-on-surface">Apps Script</span>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-surface-container border border-outline-variant hover:border-outline p-6 flex flex-col gap-4 transition-colors">
+            <div class="flex items-center justify-between">
+              <h3 class="font-headline text-lg font-bold text-on-surface">Deploy &amp; Flujo</h3>
+              <span class="font-code text-xs text-emerald">CI / CD</span>
+            </div>
+            <p class="text-sm text-on-surface-muted">Control de versiones limpio y publicación continua en la nube.</p>
+            <div class="flex flex-wrap gap-1.5 mt-auto">
+              <span class="px-2.5 py-1 rounded bg-surface-container-high border border-outline-variant font-code text-xs text-on-surface">Git</span>
+              <span class="px-2.5 py-1 rounded bg-surface-container-high border border-outline-variant font-code text-xs text-on-surface">GitHub</span>
+              <span class="px-2.5 py-1 rounded bg-surface-container-high border border-outline-variant font-code text-xs text-emerald">Vercel</span>
+              <span class="px-2.5 py-1 rounded bg-surface-container-high border border-outline-variant font-code text-xs text-emerald">Netlify</span>
+              <span class="px-2.5 py-1 rounded bg-surface-container-high border border-outline-variant font-code text-xs text-on-surface">Google Stitch</span>
+            </div>
+          </div>
+
+          <!-- Tarjeta Oficial UTP integrada en la misma fila Bento -->
+          <article class="rounded-2xl bg-surface-container border border-outline-variant hover:border-outline overflow-hidden flex flex-col transition-colors">
+            <div class="h-24 bg-[#D81339] border-b border-outline-variant flex items-center justify-center overflow-hidden">
+              <img src="assets/logo-utp.jpg" alt="Universidad Tecnológica del Perú (UTP)" class="w-full h-full object-cover">
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between gap-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-code text-[11px] uppercase text-indigo">Formación</span>
+                <span class="px-2 py-0.5 rounded bg-emerald-container border border-outline font-code text-[10px] text-on-emerald-container">En curso</span>
+              </div>
+              <div>
+                <h3 class="font-headline text-base font-bold text-on-surface leading-snug">Ing. de Sistemas e Informática</h3>
+                <p class="text-xs text-primary mt-0.5">Universidad Tecnológica del Perú (UTP)</p>
+              </div>
+              <p class="text-xs text-on-surface-muted">Lima, Perú · Desarrollo de software y bases de datos.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 5. BENTO FINAL: SOBRE MÍ + CONTACTO DIRECTO (Widescreen 12 cols) -->
+      <section id="contacto" class="rounded-2xl bg-surface-container border border-outline-variant p-6 sm:p-8 xl:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-5 flex flex-col gap-5">
+          <div class="flex flex-col gap-2">
+            <span class="font-code text-xs uppercase tracking-widest text-primary">Sobre mí &amp; Contacto</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-on-surface">¿Construimos algo juntos?</h2>
+            <p class="text-sm sm:text-base text-on-surface-muted leading-relaxed">
+              Soy estudiante de Ingeniería de Sistemas (UTP) en Lima, Perú, enfocado en convertir necesidades reales de negocio en aplicaciones web rápidas y seguras. Busco prácticas preprofesionales o un rol Frontend / Full-Stack Junior donde aportar desde el primer día.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-2.5">
+            <a id="github-link" href="https://github.com/marcelo213" target="_blank" rel="noopener noreferrer" class="bg-surface-container-high border border-outline-variant hover:border-primary rounded-xl px-4 py-3 flex items-center justify-between transition-colors">
+              <span class="text-sm font-medium text-on-surface">GitHub</span>
+              <span class="font-code text-xs text-primary">github.com/marcelo213 ↗</span>
+            </a>
+
+            <a id="linkedin-link" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="bg-surface-container-high border border-outline-variant hover:border-primary rounded-xl px-4 py-3 flex items-center justify-between transition-colors">
+              <span class="text-sm font-medium text-on-surface">LinkedIn</span>
+              <span class="font-code text-xs text-on-surface-muted">Ver perfil ↗</span>
+            </a>
+
+            <button id="copy-email-btn" type="button" class="bg-surface-container-high border border-outline-variant hover:border-primary rounded-xl px-4 py-3 flex items-center justify-between text-left transition-colors cursor-pointer">
+              <span class="text-sm font-medium text-on-surface">Correo</span>
+              <span id="copy-email-label" class="font-code text-xs text-primary">Copiar correo</span>
+            </button>
+          </div>
+        </div>
+
+        <form id="quick-contact-form" class="lg:col-span-7 bg-surface-container-low border border-outline-variant rounded-xl p-5 sm:p-6 flex flex-col gap-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="flex flex-col gap-1.5">
+              <label for="contact-name" class="font-code text-xs text-on-surface-muted">Nombre</label>
+              <input id="contact-name" type="text" required placeholder="Tu nombre o empresa" class="w-full rounded-lg bg-surface border border-outline text-on-surface placeholder-on-surface-muted text-sm px-3.5 py-2.5 focus:border-primary focus:ring-0">
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <label for="contact-email" class="font-code text-xs text-on-surface-muted">Correo</label>
+              <input id="contact-email" type="email" required placeholder="nombre@empresa.com" class="w-full rounded-lg bg-surface border border-outline text-on-surface placeholder-on-surface-muted text-sm px-3.5 py-2.5 focus:border-primary focus:ring-0">
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="contact-msg" class="font-code text-xs text-on-surface-muted">Mensaje</label>
+            <textarea id="contact-msg" rows="4" required placeholder="Cuéntame sobre la vacante, práctica o proyecto web..." class="w-full rounded-lg bg-surface border border-outline text-on-surface placeholder-on-surface-muted text-sm px-3.5 py-2.5 focus:border-primary focus:ring-0"></textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <span id="form-feedback" class="font-code text-xs text-emerald hidden"></span>
+            <button type="submit" class="ml-auto inline-flex items-center justify-center px-6 py-2.5 rounded-lg bg-primary text-on-primary text-sm font-semibold hover:opacity-90 transition-opacity cursor-pointer">
+              Enviar mensaje
+            </button>
+          </div>
+        </form>
+      </section>
+
+    </main>
+
+    <!-- Footer Widescreen -->
+    <footer class="border-t border-outline-variant">
+      <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10 py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 font-code text-xs text-on-surface-muted">
+        <span>MR · Marcelo Robles — Lima, Perú</span>
+        <span>Estudiante de Ing. de Sistemas (UTP) · 5 Proyectos en Producción</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Modal interactivo de Vista Previa e Impresión de CV -->
+  <div id="cv-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-surface/85 backdrop-blur-sm p-6 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="cv-modal-title">
+    <div class="bg-surface-container border border-outline rounded-2xl max-w-2xl w-full p-6 flex flex-col gap-4 shadow-2xl">
+      <div class="flex items-start justify-between gap-4 border-b border-outline-variant pb-4">
+        <div>
+          <span class="font-code text-xs uppercase text-primary">Currículum Vitae</span>
+          <h3 id="cv-modal-title" class="font-display text-xl font-bold text-on-surface">Marcelo Robles — Ing. de Sistemas (UTP) · Web Dev Jr.</h3>
+          <p class="font-code text-xs text-on-surface-muted mt-1">Lima, Perú · github.com/marcelo213 · <span id="cv-email-text">marcelo.robles@utp.edu.pe</span></p>
+        </div>
+        <button id="close-cv-btn" type="button" aria-label="Cerrar vista de CV" class="no-print w-9 h-9 rounded-lg bg-surface-container-high border border-outline text-on-surface font-code hover:border-primary shrink-0 cursor-pointer">×</button>
+      </div>
+
+      <div class="flex flex-col gap-4 text-sm text-on-surface-muted">
+        <div>
+          <h4 class="font-code text-xs uppercase text-primary mb-1">Formación Académica</h4>
+          <p><strong class="text-on-surface">Ingeniería de Sistemas e Informática</strong> — Universidad Tecnológica del Perú (UTP) · En curso.</p>
+        </div>
+        <div>
+          <h4 class="font-code text-xs uppercase text-primary mb-1">Stack Técnico &amp; Ecosistema IA</h4>
+          <p><strong class="text-on-surface">Frontend:</strong> HTML5, CSS3, Tailwind CSS, JavaScript ES6+, Canvas API · <strong class="text-on-surface">Backend &amp; Datos:</strong> Supabase Auth, PostgreSQL (RLS), Python (ETL Excel → JSON), Google Apps Script · <strong class="text-on-surface">AI-Augmented Dev:</strong> Claude, Antigravity, Google AI Studio (Gemini), Google Stitch, NotebookLM, OpenCode · <strong class="text-on-surface">Deploy:</strong> Git, GitHub, Vercel, Netlify.</p>
+        </div>
+        <div>
+          <h4 class="font-code text-xs uppercase text-primary mb-1.5">Proyectos en Producción (5 demos en vivo)</h4>
+          <ul class="list-disc pl-5 flex flex-col gap-1">
+            <li><strong class="text-on-surface">La Ciudadela Interior (LMS):</strong> EdTech Full-Stack con Supabase Auth + PostgreSQL RLS, 15 clases, 6 simuladores y certificado PNG — <span class="font-code text-xs">la-ciudadela-interior.vercel.app</span></li>
+            <li><strong class="text-on-surface">Scorpio &amp; Co (Relojes &amp; Joyería):</strong> Gestión de inventario en Excel + pipeline Python (Excel → JSON) + catálogo web con stock automático — <span class="font-code text-xs">scorpiojoyeria.netlify.app</span></li>
+            <li><strong class="text-on-surface">Las Vegas Barber Studio (Barbería Jair):</strong> Web comercial con carta de servicios y reservas conectadas a Google Apps Script — <span class="font-code text-xs">las-vegas-barber-studio.ai.studio</span></li>
+            <li><strong class="text-on-surface">Caos Disco — Supernova 2027:</strong> Embudo de ventas responsive, checkout validado, QR escaneable y pase PNG — <span class="font-code text-xs">caos-disco-supernova.vercel.app</span></li>
+            <li><strong class="text-on-surface">Calculadora de Marcelo:</strong> Calculadora estándar y científica (12 funciones, DEG/RAD) sin eval(), atajos y tema oscuro/claro — <span class="font-code text-xs">calculadora-de-marcelo.vercel.app</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="no-print pt-3 border-t border-outline-variant flex flex-wrap items-center justify-end gap-2.5">
+        <button id="print-cv-btn" type="button" class="px-4 py-2 rounded-lg bg-primary text-on-primary text-sm font-semibold hover:opacity-90 cursor-pointer">
+          Imprimir / Guardar PDF
+        </button>
+        <button id="close-cv-confirm" type="button" class="px-4 py-2 rounded-lg bg-surface-container-high border border-outline text-on-surface text-sm font-medium hover:border-primary cursor-pointer">
+          Cerrar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js?v=5"></script>
+</body>
+</html>
