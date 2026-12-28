@@ -2,7 +2,7 @@
 
 Portafolio personal y CV interactivo de **Marcelo Robles**, estudiante de **Ingeniería de Sistemas e Informática (UTP)** en Lima, Perú. Diseñado originalmente en **Google Stitch** y optimizado en **HTML5, Tailwind CSS y JavaScript Vanilla (ES6+)** para desplegar en **Vercel**.
 
-> **Demo en vivo:** _(Agrega aquí tu URL de Vercel al desplegar este portafolio)_
+> **Demo en vivo:** https://portafolio-marcelo-vq6p.vercel.app
 
 ## Proyectos incluidos (5 demos en vivo)
 
